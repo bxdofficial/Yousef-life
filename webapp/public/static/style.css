@@ -1,0 +1,146 @@
+/* نظام حياة يوسف - ستايلات مخصصة */
+
+* { -webkit-tap-highlight-color: transparent; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #64748b55; border-radius: 3px; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* أزرار التنقل السفلي */
+.nav-btn {
+  flex: 1 0 auto;
+  min-width: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 6px 10px;
+  font-size: 11px;
+  color: #94a3b8;
+  transition: color .2s;
+}
+.nav-btn i { font-size: 16px; }
+.nav-btn.active { color: #6366f1; }
+.nav-btn.active i { transform: scale(1.15); }
+
+/* الكروت */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  border: 1px solid #e2e8f0;
+}
+.dark .card {
+  background: #0f172a;
+  border-color: #1e293b;
+  box-shadow: none;
+}
+
+/* شارات التصنيفات */
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.badge-study    { background: #dbeafe; color: #1d4ed8; }
+.badge-work     { background: #fef3c7; color: #b45309; }
+.badge-learning { background: #ede9fe; color: #6d28d9; }
+.badge-health   { background: #dcfce7; color: #15803d; }
+.badge-deen     { background: #d1fae5; color: #047857; }
+.badge-content  { background: #fce7f3; color: #be185d; }
+.badge-personal { background: #e2e8f0; color: #475569; }
+.dark .badge-study    { background: #1e3a5f; color: #93c5fd; }
+.dark .badge-work     { background: #4a3510; color: #fcd34d; }
+.dark .badge-learning { background: #3b2a63; color: #c4b5fd; }
+.dark .badge-health   { background: #14432a; color: #86efac; }
+.dark .badge-deen     { background: #064e3b; color: #6ee7b7; }
+.dark .badge-content  { background: #55152f; color: #f9a8d4; }
+.dark .badge-personal { background: #334155; color: #cbd5e1; }
+
+/* الأولويات */
+.prio-1 { border-right: 4px solid #ef4444; }
+.prio-2 { border-right: 4px solid #f59e0b; }
+.prio-3 { border-right: 4px solid #94a3b8; }
+
+/* دائرة الإنجاز */
+.checkbox-circle {
+  width: 26px; height: 26px; border-radius: 999px;
+  border: 2px solid #cbd5e1;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all .2s; flex-shrink: 0;
+  color: transparent; font-size: 12px;
+}
+.dark .checkbox-circle { border-color: #475569; }
+.checkbox-circle:hover { border-color: #10b981; }
+.checkbox-circle.checked {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border-color: #10b981;
+  color: white;
+}
+
+/* المهمة المنجزة */
+.task-done .task-title { text-decoration: line-through; opacity: .5; }
+
+/* حقول الفورم */
+.field {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border .2s;
+}
+.field:focus { border-color: #6366f1; }
+.dark .field { background: #1e293b; border-color: #334155; color: #f1f5f9; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white; font-weight: 700;
+  padding: 10px 20px; border-radius: 12px;
+  transition: opacity .2s;
+}
+.btn-primary:hover { opacity: .9; }
+.btn-ghost {
+  padding: 10px 20px; border-radius: 12px;
+  color: #64748b; font-weight: 600;
+}
+.dark .btn-ghost { color: #94a3b8; }
+
+/* شريط التقدم */
+.progress-track { height: 8px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+.dark .progress-track { background: #1e293b; }
+.progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6366f1, #a855f7); transition: width .4s; }
+
+/* شبكة العادات */
+.habit-dot {
+  width: 30px; height: 30px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; cursor: pointer;
+  background: #e2e8f0; color: #94a3b8; transition: all .15s;
+}
+.dark .habit-dot { background: #1e293b; }
+.habit-dot.on { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+.habit-dot.today { outline: 2px solid #6366f1; outline-offset: 1px; }
+
+/* التقويم */
+.cal-day {
+  aspect-ratio: 1; border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 13px; cursor: pointer; position: relative; transition: background .15s;
+}
+.cal-day:hover { background: #e2e8f0; }
+.dark .cal-day:hover { background: #1e293b; }
+.cal-day.today { background: #6366f1; color: white; font-weight: 700; }
+.cal-day .dot { width: 5px; height: 5px; border-radius: 999px; position: absolute; bottom: 4px; }
+
+/* أنيميشن دخول */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp .25s ease both; }
+
+/* ستريك النار */
+.streak-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 11px; font-weight: 700; color: #f59e0b;
+}
